@@ -1,117 +1,309 @@
-import { Truck, Clock, CheckCircle, XCircle, Eye } from "lucide-react";
+import { useState, useEffect } from "react";
+import DataTable from "react-data-table-component";
+import { Truck, Clock, CheckCircle, XCircle, Eye, FileText, ArrowRight } from "lucide-react";
+
+// 🔥 Dark Theme Table Styles
+const tableStyles = {
+    table: { style: { backgroundColor: "transparent" } },
+    headRow: {
+        style: {
+            backgroundColor: "#050810",
+            borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
+            minHeight: "48px"
+        }
+    },
+    headCells: {
+        style: {
+            color: "#94a3b8",
+            fontSize: "11px",
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.1em"
+        }
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            color: "#cbd5e1",
+            fontSize: "13px",
+            minHeight: "62px",
+            borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
+            "&:hover": {
+                backgroundColor: "rgba(255, 255, 255, 0.02)",
+                cursor: "pointer"
+            }
+        },
+        highlightOnHoverStyle: {
+            backgroundColor: "rgba(255, 255, 255, 0.02)",
+            transition: "background-color 0.2s ease",
+            borderBottomColor: "rgba(255, 255, 255, 0.05)"
+        }
+    },
+    pagination: {
+        style: {
+            backgroundColor: "transparent",
+            color: "#94a3b8",
+            borderTop: "1px solid rgba(255, 255, 255, 0.05)",
+            minHeight: "56px"
+        },
+        pageButtonsStyle: {
+            color: "#94a3b8",
+            fill: "#94a3b8",
+            "&:hover:not(:disabled)": { backgroundColor: "rgba(20, 184, 166, 0.1)", color: "#14b8a6" },
+            "&:focus": { outline: "none" },
+        },
+    },
+    noData: { style: { backgroundColor: "transparent" } },
+};
+
+// Status badge helper
+const getStatusBadge = (status) => {
+    switch (status) {
+        case "Pending":
+            return "border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.15)]";
+        case "Accepted":
+            return "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.15)]";
+        case "Rejected":
+            return "border-rose-500/30 bg-rose-500/10 text-rose-400 shadow-[0_0_10px_rgba(239,68,68,0.15)]";
+        default:
+            return "border-slate-500/30 bg-slate-500/10 text-slate-400";
+    }
+};
 
 const Transport_Requests = () => {
-    const requests = [
-        { id: "TR-101", customer: "Rahul Sharma", pickup: "Indore", drop: "Bhopal", vehicle: "Mini Truck", date: "25 Oct 2026", amount: "₹2,500", status: "Pending" },
-        { id: "TR-102", customer: "Amit Verma", pickup: "Bhopal", drop: "Jabalpur", vehicle: "Light Truck", date: "26 Oct 2026", amount: "₹5,000", status: "Pending" },
-        { id: "TR-103", customer: "Priya Singh", pickup: "Indore", drop: "Ujjain", vehicle: "Mini Truck", date: "27 Oct 2026", amount: "₹1,800", status: "Accepted" },
+    // 🔥 1. Empty State for API Data
+    const [requests, setRequests] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+    // 🔥 2. Yahan API Call aayegi (Example)
+    useEffect(() => {
+        // const fetchRequests = async () => {
+        //     setLoading(true);
+        //     const res = await getTransportRequestsApi();
+        //     setRequests(res.data.data);
+        //     setLoading(false);
+        // };
+        // fetchRequests();
+    }, []);
+
+    // 🔥 3. Action Handlers (API connect karna yahan)
+    const handleAccept = (id) => {
+        console.log("Accepted request ID:", id);
+        // API call: acceptRequestApi(id).then(() => fetchRequests());
+    };
+
+    const handleReject = (id) => {
+        console.log("Rejected request ID:", id);
+        // API call: rejectRequestApi(id).then(() => fetchRequests());
+    };
+
+    const columns = [
+        {
+            name: "Request ID",
+            selector: row => row.id,
+            sortable: true,
+            cell: row => (
+                <span className="font-mono text-xs font-bold text-teal-400 bg-teal-500/10 px-2 py-1 rounded border border-teal-500/20">
+                    {row.id}
+                </span>
+            )
+        },
+        {
+            name: "Customer",
+            selector: row => row.customer,
+            sortable: true,
+            cell: row => <span className="font-semibold text-white">{row.customer}</span>
+        },
+        {
+            name: "Route",
+            selector: row => `${row.pickup} → ${row.drop}`,
+            sortable: true,
+            cell: row => (
+                <div className="flex items-center gap-2 text-xs text-slate-300">
+                    <span className="font-medium">{row.pickup}</span>
+                    <ArrowRight size={12} className="text-slate-600" />
+                    <span className="font-medium">{row.drop}</span>
+                </div>
+            )
+        },
+        {
+            name: "Vehicle",
+            selector: row => row.vehicle,
+            sortable: true,
+            cell: row => (
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+                    <Truck size={12} className="text-slate-500" />
+                    {row.vehicle}
+                </span>
+            )
+        },
+        {
+            name: "Trip Date",
+            selector: row => row.date,
+            sortable: true,
+            cell: row => <span className="text-xs text-slate-400">{row.date}</span>
+        },
+        {
+            name: "Amount",
+            selector: row => row.amount,
+            sortable: true,
+            cell: row => <span className="font-bold text-white">{row.amount}</span>
+        },
+        {
+            name: "Status",
+            selector: row => row.status,
+            cell: row => (
+                <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${getStatusBadge(row.status)}`}>
+                    <span className="relative flex h-1.5 w-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-75" />
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
+                    </span>
+                    {row.status}
+                </span>
+            ),
+        },
+        {
+            name: "Actions",
+            width: "160px",
+            cell: row => (
+                <div className="flex items-center gap-2">
+                    <button
+                        title="View Details"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-blue-400 transition-all hover:border-blue-500/50 hover:bg-blue-500/10 hover:text-blue-300"
+                    >
+                        <Eye size={15} />
+                    </button>
+
+                    {row.status === "Pending" && (
+                        <>
+                            <button
+                                onClick={() => handleAccept(row.id)}
+                                title="Accept Request"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-emerald-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300"
+                            >
+                                <CheckCircle size={15} />
+                            </button>
+                            <button
+                                onClick={() => handleReject(row.id)}
+                                title="Reject Request"
+                                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-rose-400 transition-all hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300"
+                            >
+                                <XCircle size={15} />
+                            </button>
+                        </>
+                    )}
+                </div>
+            ),
+        },
     ];
 
+    // Dynamic Counters
+    const totalRequests = requests.length;
+    const pendingRequests = requests.filter(r => r.status === "Pending").length;
+    const acceptedRequests = requests.filter(r => r.status === "Accepted").length;
+
     return (
-        <div className="space-y-2 p-1">
+        <div className="relative min-h-full bg-[#070a13] p-4 sm:p-6 lg:p-8 overflow-hidden">
 
-            <div>
-                <h1 className="text-2xl font-bold text-gray-900">Transport Requests</h1>
-                {/* <p className="mt-1 text-sm text-gray-500">Manage and respond to your transport booking requests.</p> */}
-            </div>
+            {/* Background Ambient Glow */}
+            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-teal-500/5 blur-[120px] rounded-full" />
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
+            <div className="relative z-10">
+
+                {/* Header */}
+                <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="text-xs text-gray-500">Total Requests</p>
-                        <h2 className="mt-1 text-xl font-bold text-gray-900">03</h2>
+                        <h1 className="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                            <FileText size={24} className="text-teal-400" />
+                            Transport Requests
+                        </h1>
+                        <p className="mt-1 text-sm text-slate-400">Manage and respond to your transport booking requests.</p>
                     </div>
-                    <Truck size={20} className="text-blue-600" />
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
-                    <div>
-                        <p className="text-xs text-gray-500">Pending Requests</p>
-                        <h2 className="mt-1 text-xl font-bold text-gray-900">02</h2>
-                    </div>
-                    <Clock size={20} className="text-amber-600" />
-                </div>
-
-                <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
-                    <div>
-                        <p className="text-xs text-gray-500">Accepted Requests</p>
-                        <h2 className="mt-1 text-xl font-bold text-gray-900">01</h2>
-                    </div>
-                    <CheckCircle size={20} className="text-green-600" />
-                </div>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 p-4">
-                    <div>
-                        <h2 className="font-semibold text-gray-900">All Requests</h2>
-                        <p className="mt-1 text-xs text-gray-500">Review customer booking details.</p>
+                {/* Stat Cards */}
+                <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    {/* Total */}
+                    <div className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 p-5 shadow-2xl backdrop-blur-xl transition-all hover:border-slate-500/30">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Total Requests</p>
+                                <h2 className="mt-2 text-3xl font-extrabold text-white">{totalRequests}</h2>
+                            </div>
+                            <div className="rounded-xl border border-slate-500/20 bg-slate-500/10 p-3 text-slate-300">
+                                <Truck size={20} />
+                            </div>
+                        </div>
+                        <div className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-slate-500/10 blur-2xl" />
                     </div>
 
-                    <select className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-500">
-                        <option>All Status</option>
-                        <option>Pending</option>
-                        <option>Accepted</option>
-                        <option>Rejected</option>
-                    </select>
+                    {/* Pending */}
+                    <div className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 p-5 shadow-2xl backdrop-blur-xl transition-all hover:border-amber-500/30">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Pending Requests</p>
+                                <h2 className="mt-2 text-3xl font-extrabold text-white">{pendingRequests}</h2>
+                            </div>
+                            <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-amber-400">
+                                <Clock size={20} />
+                            </div>
+                        </div>
+                        <div className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl" />
+                    </div>
+
+                    {/* Accepted */}
+                    <div className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 p-5 shadow-2xl backdrop-blur-xl transition-all hover:border-emerald-500/30">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Accepted Requests</p>
+                                <h2 className="mt-2 text-3xl font-extrabold text-white">{acceptedRequests}</h2>
+                            </div>
+                            <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-emerald-400">
+                                <CheckCircle size={20} />
+                            </div>
+                        </div>
+                        <div className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-emerald-500/10 blur-2xl" />
+                    </div>
                 </div>
 
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
-                        <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                            <tr>
-                                <th className="px-4 py-3">Request ID</th>
-                                <th className="px-4 py-3">Customer</th>
-                                <th className="px-4 py-3">Route</th>
-                                <th className="px-4 py-3">Vehicle</th>
-                                <th className="px-4 py-3">Trip Date</th>
-                                <th className="px-4 py-3">Amount</th>
-                                <th className="px-4 py-3">Status</th>
-                                <th className="px-4 py-3">Actions</th>
-                            </tr>
-                        </thead>
+                {/* Table Container */}
+                <div className="overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 shadow-2xl backdrop-blur-xl">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 px-5 py-4 sm:px-6">
+                        <div>
+                            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                                All Requests
+                            </h2>
+                            <p className="mt-1 text-xs text-slate-400">Review customer booking details.</p>
+                        </div>
 
-                        <tbody className="divide-y divide-gray-100">
-                            {requests.map((request) => (
-                                <tr key={request.id} className="hover:bg-gray-50">
-                                    <td className="whitespace-nowrap px-4 py-4 font-semibold text-blue-600">{request.id}</td>
-                                    <td className="whitespace-nowrap px-4 py-4 text-gray-800">{request.customer}</td>
-                                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
-                                        {request.pickup} → {request.drop}
-                                    </td>
-                                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">{request.vehicle}</td>
-                                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">{request.date}</td>
-                                    <td className="whitespace-nowrap px-4 py-4 font-semibold text-gray-800">{request.amount}</td>
-                                    <td className="whitespace-nowrap px-4 py-4">
-                                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${request.status === "Pending" ? "bg-amber-100 text-amber-700" : request.status === "Accepted" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
-                                            {request.status}
-                                        </span>
-                                    </td>
-                                    <td className="whitespace-nowrap px-4 py-4">
-                                        <div className="flex items-center gap-2">
-                                            <button title="View Details" className="rounded-md border border-gray-200 p-2 text-gray-600 hover:bg-gray-100">
-                                                <Eye size={16} />
-                                            </button>
+                        <select className="appearance-none rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none transition-all focus:border-teal-500/50 focus:bg-white/10">
+                            <option className="bg-[#0a0f1c]">All Status</option>
+                            <option className="bg-[#0a0f1c]">Pending</option>
+                            <option className="bg-[#0a0f1c]">Accepted</option>
+                            <option className="bg-[#0a0f1c]">Rejected</option>
+                        </select>
+                    </div>
 
-                                            {request.status === "Pending" && (
-                                                <>
-                                                    <button title="Accept Request" className="rounded-md bg-green-50 p-2 text-green-600 hover:bg-green-100">
-                                                        <CheckCircle size={16} />
-                                                    </button>
-                                                    <button title="Reject Request" className="rounded-md bg-red-50 p-2 text-red-600 hover:bg-red-100">
-                                                        <XCircle size={16} />
-                                                    </button>
-                                                </>
-                                            )}
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                    <DataTable
+                        columns={columns}
+                        data={requests}
+                        customStyles={tableStyles}
+                        pagination
+                        progressPending={loading}
+                        responsive
+                        persistTableHead
+                        noDataComponent={
+                            <div className="py-16 text-center">
+                                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800/50 border border-white/5 text-slate-500">
+                                    <FileText size={22} />
+                                </div>
+                                <p className="text-sm font-semibold text-slate-300">No requests found</p>
+                                <p className="text-xs text-slate-500 mt-1">New transport requests will appear here.</p>
+                            </div>
+                        }
+                    />
                 </div>
             </div>
-
         </div>
     );
 };

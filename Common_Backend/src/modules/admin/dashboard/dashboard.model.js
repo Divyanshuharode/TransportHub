@@ -1,4 +1,4 @@
-const connection = require("../../../config/db");
+const connection = require("../../../config/db.config");
 
 const getTransporterCountModel = (cbfn) => {
     const query = "SELECT COUNT(*) AS totalTransporters FROM transporters";
