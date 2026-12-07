@@ -38,7 +38,7 @@ function Sidebar() {
         <nav className="flex h-screen w-[260px] flex-col border-r border-white/5 bg-[#0a0f1c] shadow-2xl relative z-50">
 
             {/* Subtle Ambient Glow */}
-            <div className="pointer-events-none absolute top-0 left-0 w-full h-32 bg-teal-500/5 blur-3xl" />
+            <div className="pointer-events-none absolute top-0 left-0 w-full h-32 bg-teal-500/5 blur-3xl " />
 
             {/* Logo Section */}
             <div className="flex items-center gap-3 border-b border-white/5 px-6 py-6">
@@ -54,7 +54,7 @@ function Sidebar() {
             </div>
 
             {/* Navigation Area */}
-            <div className="flex-1 space-y-6 overflow-y-auto px-3 py-5 custom-scrollbar">
+            <div className="flex-1 space-y-6 overflow-y-auto px-3 py-5 custom-scrollbar hide-scrollbar">
 
                 {/* Main Menu */}
                 <div>

@@ -276,6 +276,8 @@ const Vehicles = () => {
                         data={vehicless}
                         customStyles={tableStyles}
                         pagination
+                        paginationPerPage={5}
+                        paginationRowsPerPageOptions={[5, 10, 15, 20, 30]}
                         responsive
                         persistTableHead
                         noDataComponent={
@@ -289,9 +291,31 @@ const Vehicles = () => {
                 </div>
 
                 {/* MODALS */}
-                <VehicleAddModal open={open} setOpen={setOpen} vehicle_number={vehicle_number} setvehicle_number={setvehicle_number} vehicle_type={vehicle_type} setvehicle_type={setvehicle_type} capacity={capacity} setcapacity={setcapacity} addVehicle={addVehicle} />
+                <VehicleAddModal
+                    open={open}
+                    setOpen={setOpen}
+                    vehicle_number={vehicle_number}
+                    setvehicle_number={setvehicle_number}
+                    vehicle_type={vehicle_type}
+                    setvehicle_type={setvehicle_type}
+                    capacity={capacity}
+                    setcapacity={setcapacity}
+                    addVehicle={addVehicle}
+                />
 
-                <VehicleUpdateModal open={updateOpen} setOpen={setUpdateOpen} vehicle_number={vehicle_number} setvehicle_number={setvehicle_number} vehicle_type={vehicle_type} setvehicle_type={setvehicle_type} capacity={capacity} setcapacity={setcapacity} driver_id={driver_id} setdriver_id={setdriver_id} updateVehicle={updateVehicle} />
+                <VehicleUpdateModal
+                    open={updateOpen}
+                    setOpen={setUpdateOpen}
+                    vehicle_number={vehicle_number}
+                    setvehicle_number={setvehicle_number}
+                    vehicle_type={vehicle_type}
+                    setvehicle_type={setvehicle_type}
+                    capacity={capacity}
+                    setcapacity={setcapacity}
+                    driver_id={driver_id}
+                    setdriver_id={setdriver_id}
+                    updateVehicle={updateVehicle}
+                />
 
                 <VehicleDetailsModal vehicle={selectedVehicle} onClose={() => setSelectedVehicle(null)} />
             </div>

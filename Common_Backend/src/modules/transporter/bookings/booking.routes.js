@@ -1,10 +1,47 @@
+
 const express = require("express");
-const { getTransportRequests, updateBookingRequest } = require("./booking.controller");
+const transporterBookingRoutes = express.Router();
+
+const {
+    getTransportRequests,
+    updateBookingRequest,
+    getMyBookings,
+    assignVehicleDriver,
+    updateBookingStatus
+} = require("./booking.controller");
+
+const {
+    validateUpdateBookingRequest,
+    validateAssignVehicleDriver,
+    validateUpdateBookingStatus
+} = require("./booking.validation");
+
 const { transporterAuthMiddleware } = require("../../../middleware/transporterAuthMiddleware");
-const { validateBookingRequest } = require("./booking.validation");
 
-const bookingRoutes = express.Router();
+transporterBookingRoutes.post("/api/transporter/transportRequests", transporterAuthMiddleware, getTransportRequests);
 
-bookingRoutes.post("/api/transporter/transportRequests", getTransportRequests);
-bookingRoutes.patch("/api/transporter/updateBookingRequest", transporterAuthMiddleware, validateBookingRequest, updateBookingRequest);
-module.exports = bookingRoutes;
+transporterBookingRoutes.patch(
+    "/api/transporter/updateBookingRequest",
+    transporterAuthMiddleware,
+    validateUpdateBookingRequest,
+    updateBookingRequest
+);
+
+transporterBookingRoutes.get("/api/transporter/myBookings", transporterAuthMiddleware, getMyBookings);
+
+transporterBookingRoutes.patch(
+    "/api/transporter/assignVehicleDriver",
+    transporterAuthMiddleware,
+    validateAssignVehicleDriver,
+    assignVehicleDriver
+);
+
+transporterBookingRoutes.patch(
+    "/api/transporter/updateBookingStatus",
+    transporterAuthMiddleware,
+    validateUpdateBookingStatus,
+    updateBookingStatus
+);
+
+
+module.exports = transporterBookingRoutes;

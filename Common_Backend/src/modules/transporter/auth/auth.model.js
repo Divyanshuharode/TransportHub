@@ -6,7 +6,7 @@ const registerTransporterModel = (data, cbfn) => {
 };
 
 const loginTransporterModel = (email, cbfn) => {
-    const query = 'select * from transporters where email = ? ';
+    const query = `SELECT t.* , tp.profile_image FROM transporters AS t JOIN transporter_profile AS tp ON t.transporter_id = tp.transporter_id WHERE email = ? `;
     connection.query(query, [email], cbfn)
 }
 

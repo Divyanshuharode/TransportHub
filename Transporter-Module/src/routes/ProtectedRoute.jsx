@@ -10,8 +10,8 @@ function ProtectedRoute({ children }) {
         return <Navigate to="/login" replace />;
     }
     if (
-        transporter[0]?.profile_status !== "APPROVED" &&
-        location.pathname !== "/transporter/profile"
+        transporter[0]?.profile_status !== "APPROVED"
+        // location.pathname !== "/transporter/profile"
     ) {
         Swal.fire({
             icon: "warning",

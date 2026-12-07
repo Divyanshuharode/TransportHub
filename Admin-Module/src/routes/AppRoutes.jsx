@@ -14,6 +14,7 @@ import Login from "../pages/Login/Login";
 import Settings from "../pages/Setting/Settings";
 import ProtectedRoute from "./ProtectedRoute";
 import ModulePlaceholder from "../pages/ModulePlaceholder"
+import BookingRequests from "../pages/BookingRequests/BookingRequests";
 
 export default function AppRoutes() {
     return (
@@ -38,6 +39,8 @@ export default function AppRoutes() {
 
                     {/* <Route path="inventory" element={<Inventory />} /> */}
                     <Route path="inventory" element={<ModulePlaceholder />} />
+
+                    <Route path="bookingRequests" element={<BookingRequests />} />
 
                     <Route path="bookings" element={<Bookings />} />
 

@@ -22,7 +22,7 @@ const roleRoutes = require("./modules/admin/roles/role.routes");
 const roleAssignRoutes = require("./modules/admin/roles/roleAssign.routes");
 const userRoutes = require("./modules/admin/users/user.routes");
 const adminAuthRoutes = require("./modules/admin/auth/auth.routes");
-const dashboardRoutes = require("./modules/admin/dashboard/dashboard.routes");
+const dashboardRouter = require("./modules/admin/dashboard/dashboard.routes");
 const customerRoutes = require("./modules/admin/customers/customer.routes");
 const transporterRoutes = require("./modules/admin/transporters/transporter.routes");
 const vehicleRoutes = require("./modules/admin/vehicles/vehicles.routes")
@@ -32,7 +32,7 @@ app.use("/", adminAuthRoutes);
 app.use("/", roleRoutes);
 app.use("/", roleAssignRoutes);
 app.use("/", userRoutes);
-app.use("/", dashboardRoutes);
+app.use("/", dashboardRouter);
 app.use("/", customerRoutes);
 app.use("/", transporterRoutes);
 app.use("/", vehicleRoutes);
@@ -46,12 +46,15 @@ const vehicleRoute = require("./modules/transporter/vehicles/vehicle.routes");
 const driverRoute = require("./modules/transporter/drivers/driver.routes");
 const transporterBookingRoutes = require("./modules/transporter/bookings/booking.routes");
 const transProfileRoutes = require("./modules/transporter/profile/profile.routes")
+const availableResourcesRoutes = require("./modules/transporter/availableResources/availableResources.routes");
 
 app.use("/", transporterAuthRoutes);
 app.use("/", vehicleRoute);
 app.use("/", driverRoute);
 app.use("/", transporterBookingRoutes);
 app.use("/", transProfileRoutes)
+app.use("/", availableResourcesRoutes);
+
 
 // customers all Api --
 const customerAuthRoutes = require("./modules/customer/auth/auth.routes");

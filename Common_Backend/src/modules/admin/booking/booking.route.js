@@ -1,11 +1,23 @@
 const express = require("express");
-const { getBookingRequests, getActiveTransporters, assignTransporter } = require("./booking.controller");
-// const adminAuthMiddleware = require("../auth/auth.middleware");
+const adminBookingRoutes = express.Router();
 
-const bookingRoutes = express.Router();
+const {
+    getBookingRequests,
+    getActiveTransporters,
+    assignTransporter,
+    getBookingHistory
+} = require("./booking.controller");
 
-bookingRoutes.get("/api/admin/bookingRequests", getBookingRequests);
-bookingRoutes.get("/api/admin/activeTransporters", getActiveTransporters);
-bookingRoutes.post("/api/admin/assignTransporter", assignTransporter);
+const { adminAuthMiddleware } = require("../../../middleware/adminAuthMiddleware");
+const { validateAssignment } = require("./booking.validation");
 
-module.exports = bookingRoutes;
+adminBookingRoutes.get("/api/admin/bookingRequests", adminAuthMiddleware, getBookingRequests);
+
+adminBookingRoutes.get("/api/admin/activeTransporters", adminAuthMiddleware, getActiveTransporters);
+
+adminBookingRoutes.post("/api/admin/assignTransporter", adminAuthMiddleware, validateAssignment, assignTransporter);
+
+adminBookingRoutes.get("/api/admin/bookingHistory", adminAuthMiddleware, getBookingHistory);
+
+
+module.exports = adminBookingRoutes;

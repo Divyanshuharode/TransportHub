@@ -90,6 +90,10 @@ function Sidebar() {
                                 NEW
                             </span>
                         </NavLink>
+                        <NavLink to="/admin/bookingRequests" className={navLinkClass}>
+                            <FaClipboardList className="w-4 text-base group-hover:text-teal-400 transition-colors" />
+                            <span>Booking Requests</span>
+                        </NavLink>
                         <NavLink to="/admin/bookings" className={navLinkClass}>
                             <FaClipboardList className="w-4 text-base group-hover:text-teal-400 transition-colors" />
                             <span>Bookings</span>

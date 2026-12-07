@@ -89,10 +89,18 @@ export default function TransporterNavbar() {
                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                         className={`flex items-center gap-2 sm:gap-3 rounded-xl p-1 sm:pr-2 transition-all ${isDropdownOpen ? 'bg-white/10' : 'hover:bg-white/5'}`}
                     >
-                        {/* Avatar with Gradient Ring */}
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-blue-600 p-[2px] shadow-[0_0_15px_rgba(20,184,166,0.3)]">
-                            <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0a0f1c] text-teal-400">
-                                <UserRound size={18} />
+                        {/* 🔥 Avatar with Gradient Ring & IMAGE FIX */}
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-400 to-blue-600 p-[2px] shadow-[0_0_15px_rgba(20,184,166,0.3)]">
+                            <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#0a0f1c] text-teal-400">
+                                {user.profile_image ? (
+                                    <img
+                                        src={user.profile_image}
+                                        alt="Profile"
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <UserRound size={18} />
+                                )}
                             </div>
                         </div>
 
@@ -113,13 +121,23 @@ export default function TransporterNavbar() {
                         <div className="absolute right-0 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f1c] shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
 
                             {/* User Info Header */}
-                            <div className="border-b border-white/5 px-4 py-3">
-                                <p className="text-sm font-bold text-white truncate">
-                                    {user.transporter_name || "Transporter"}
-                                </p>
-                                <p className="text-xs text-slate-400 truncate">
-                                    {user.email || "partner@transporthub.com"}
-                                </p>
+                            <div className="border-b border-white/5 px-4 py-3 flex items-center gap-3">
+                                {/* 🔥 Dropdown Image */}
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                                    {user.profile_image ? (
+                                        <img src={user.profile_image} alt="Profile" className="h-full w-full object-cover" />
+                                    ) : (
+                                        <UserRound size={18} />
+                                    )}
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-sm font-bold text-white truncate">
+                                        {user.transporter_name || "Transporter"}
+                                    </p>
+                                    <p className="text-xs text-slate-400 truncate">
+                                        {user.email || "partner@transporthub.com"}
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Menu Items */}

@@ -1,34 +1,41 @@
 
 const connection = require("../../../config/db.config");
 
-const createBookingModel = (data, cbfn) => {
-    connection.beginTransaction((err) => {
-        if (err) return cbfn(err);
+const createBookingModel = async (data) => {
 
-        const bookingQuery = `INSERT INTO bookings (booking_id, customer_id, booking_number) VALUES (?, ?, ?)`;
+    const conn = await connection.promise().getConnection();
 
-        connection.query(bookingQuery, data.booking, (err, result) => {
-            if (err) {
-                return connection.rollback(() => cbfn(err));
-            }
+    try {
 
-            const addressQuery = `INSERT INTO booking_address (address_id, booking_id, pickup_location, drop_location) VALUES (?, ?, ?, ?)`;
+        await conn.beginTransaction();
 
-            connection.query(addressQuery, data.address, (err, result) => {
-                if (err) {
-                    return connection.rollback(() => cbfn(err));
-                }
+        await conn.query(
+            `INSERT INTO bookings
+            (
+                booking_id,
+                customer_id,
+                booking_number,
+                pickup_location,
+                drop_location
+            )
+            VALUES (?, ?, ?, ?, ?)`,
+            data
+        );
 
-                connection.commit((err) => {
-                    if (err) {
-                        return connection.rollback(() => cbfn(err));
-                    }
+        await conn.commit();
 
-                    cbfn(null, result);
-                });
-            });
-        });
-    });
+        return true;
+
+    } catch (error) {
+
+        await conn.rollback();
+        throw error;
+
+    } finally {
+
+        conn.release();
+
+    }
 };
 
 module.exports = { createBookingModel };

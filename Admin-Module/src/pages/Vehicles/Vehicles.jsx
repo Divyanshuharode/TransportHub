@@ -267,8 +267,8 @@ export default function Vehicles() {
                 {/* Header */}
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2"><Truck size={24} className="text-teal-400" />Vehicles</h1>
-                        <p className="mt-1 text-sm text-slate-400">Manage all registered vehicles.</p>
+                        {/* <h1 className="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2"><Truck size={24} className="text-teal-400" />Vehicles</h1>
+                        <p className="mt-1 text-sm text-slate-400">Manage all registered vehicles.</p> */}
                     </div>
                     <button onClick={() => setOpenAddModal(true)} className="group flex items-center gap-2 rounded-xl bg-teal-500 px-5 py-2.5 text-sm font-bold text-[#070a13] shadow-[0_0_20px_rgba(20,184,166,0.3)] hover:bg-teal-400"><Plus size={18} strokeWidth={3} />Add Vehicle</button>
                 </div>
