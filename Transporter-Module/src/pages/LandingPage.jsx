@@ -17,15 +17,26 @@ function LandingPage() {
     return (
         <div className="relative min-h-screen overflow-hidden bg-[#050810] font-sans text-slate-200 selection:bg-teal-500/30">
 
+            {/* Custom CSS for smooth entry animations */}
+            <style>{`
+                @keyframes fadeUp {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fade-up {
+                    animation: fadeUp 0.8s ease forwards;
+                }
+            `}</style>
+
             {/* Background Ambient Glows & Grid */}
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
             <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[800px] rounded-full bg-teal-500/10 blur-[120px]" />
             <div className="pointer-events-none absolute top-1/2 -right-40 h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[100px]" />
 
             {/* Navbar */}
-            <nav className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 bg-[#050810]/80 px-6 py-4 backdrop-blur-xl md:px-12">
-                <Link to="/" className="flex items-center gap-2">
-                    <span className="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-blue-600 text-white shadow-[0_0_20px_rgba(20,184,166,0.4)]">
+            <nav className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 bg-[#050810]/80 px-6 py-4 backdrop-blur-xl md:px-12 transition-all">
+                <Link to="/" className="flex items-center gap-2 group">
+                    <span className="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-blue-600 text-white shadow-[0_0_20px_rgba(20,184,166,0.4)] group-hover:shadow-[0_0_30px_rgba(20,184,166,0.6)] transition-all duration-300">
                         <Box size={22} />
                     </span>
                     <span className="text-xl font-extrabold tracking-tight text-white">TransportHub</span>
@@ -42,7 +53,7 @@ function LandingPage() {
                     <Link to="/login" className="hidden sm:block text-sm font-semibold text-slate-300 transition-colors hover:text-white">
                         Log in
                     </Link>
-                    <Link to="/register" className="group flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[#070a13] transition-all hover:bg-slate-200">
+                    <Link to="/register" className="group flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[#070a13] transition-all hover:bg-slate-200 hover:scale-105 active:scale-95 shadow-lg">
                         Get Started
                         <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </Link>
@@ -54,12 +65,12 @@ function LandingPage() {
                 <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center">
 
                     {/* Left Text */}
-                    <div className="text-center lg:text-left">
+                    <div className="text-center lg:text-left animate-fade-up">
                         <div className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-teal-400 mb-6 shadow-[0_0_15px_rgba(20,184,166,0.2)]">
                             <Zap size={14} className="fill-teal-400" /> India's #1 Transport Marketplace
                         </div>
 
-                        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+                        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl leading-[1.1]">
                             Move goods <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">faster</span>, safer, and smarter.
                         </h1>
 
@@ -68,10 +79,10 @@ function LandingPage() {
                         </p>
 
                         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 lg:justify-start">
-                            <Link to="/register" className="group flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-4 text-sm font-bold text-[#070a13] shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all hover:bg-teal-400 hover:shadow-[0_0_30px_rgba(20,184,166,0.6)]">
+                            <Link to="/register" className="group flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-teal-500 px-8 py-4 text-sm font-bold text-[#070a13] shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all hover:bg-teal-400 hover:shadow-[0_0_30px_rgba(20,184,166,0.6)] hover:-translate-y-0.5">
                                 Book a Truck <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
-                            <Link to="/register" className="group flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/10">
+                            <Link to="/register" className="group flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/10 hover:-translate-y-0.5">
                                 <PlayCircle size={18} /> Become a Transporter
                             </Link>
                         </div>
@@ -96,7 +107,7 @@ function LandingPage() {
                     </div>
 
                     {/* Right Slider (Glass Frame) */}
-                    <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+                    <div className="relative mx-auto w-full max-w-lg lg:max-w-none animate-fade-up" style={{ animationDelay: '200ms' }}>
                         <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-teal-500/30 to-blue-500/30 opacity-50 blur-xl"></div>
                         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f1c] shadow-2xl">
                             <TransportSlider />
@@ -110,10 +121,10 @@ function LandingPage() {
                 <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
                     <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Trusted by top logistics companies</p>
                     <div className="mt-6 flex flex-wrap justify-center gap-10 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-                        <div className="flex items-center gap-2 text-xl font-bold text-white"><Box /> AcmeCorp</div>
-                        <div className="flex items-center gap-2 text-xl font-bold text-white"><Truck /> GlobalLogistics</div>
-                        <div className="flex items-center gap-2 text-xl font-bold text-white"><MapPin /> IndiaPost</div>
-                        <div className="flex items-center gap-2 text-xl font-bold text-white"><ShieldCheck /> CargoSecure</div>
+                        <div className="flex items-center gap-2 text-xl font-bold text-white"><Box size={24} /> AcmeCorp</div>
+                        <div className="flex items-center gap-2 text-xl font-bold text-white"><Truck size={24} /> GlobalLogistics</div>
+                        <div className="flex items-center gap-2 text-xl font-bold text-white"><MapPin size={24} /> IndiaPost</div>
+                        <div className="flex items-center gap-2 text-xl font-bold text-white"><ShieldCheck size={24} /> CargoSecure</div>
                     </div>
                 </div>
             </section>
@@ -129,13 +140,13 @@ function LandingPage() {
                     {features.map((item, i) => {
                         const Icon = item.icon;
                         return (
-                            <div key={i} className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 p-6 shadow-2xl backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-teal-500/30">
+                            <div key={i} className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0f1c]/80 p-6 shadow-2xl backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-teal-500/30 hover:shadow-teal-500/10">
                                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 group-hover:shadow-[0_0_15px_rgba(20,184,166,0.3)] transition-all">
                                     <Icon size={24} />
                                 </div>
                                 <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
                                 <p className="text-sm text-slate-400 leading-relaxed">{item.text}</p>
-                                <div className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-teal-500/5 blur-2xl group-hover:bg-teal-500/10" />
+                                <div className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-teal-500/5 blur-2xl group-hover:bg-teal-500/10 transition-all" />
                             </div>
                         );
                     })}
@@ -167,8 +178,8 @@ function LandingPage() {
                                 </div>
                             </div>
 
-                            <Link to="/register" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors">
-                                Join as a partner <ArrowRight size={16} />
+                            <Link to="/register" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors group">
+                                Join as a partner <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                         </div>
                     </div>
@@ -201,11 +212,11 @@ function LandingPage() {
                             Join thousands of businesses using TransportHub for reliable, transparent transportation.
                         </p>
                         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-                            <Link to="/register" className="group flex items-center justify-center gap-2 rounded-xl bg-[#050810] px-8 py-4 text-sm font-bold text-white transition-all hover:bg-[#0a0f1c] hover:shadow-xl">
+                            <Link to="/register" className="group flex items-center justify-center gap-2 rounded-xl bg-[#050810] px-8 py-4 text-sm font-bold text-white transition-all hover:bg-[#0a0f1c] hover:shadow-xl hover:-translate-y-0.5">
                                 Get Started Free
                                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                             </Link>
-                            <Link to="/login" className="flex items-center justify-center rounded-xl bg-white/20 px-8 py-4 text-sm font-bold text-[#050810] backdrop-blur-md transition-all hover:bg-white/30">
+                            <Link to="/login" className="flex items-center justify-center rounded-xl bg-white/20 px-8 py-4 text-sm font-bold text-[#050810] backdrop-blur-md transition-all hover:bg-white/30 hover:-translate-y-0.5">
                                 Log in to Dashboard
                             </Link>
                         </div>
@@ -216,7 +227,6 @@ function LandingPage() {
             {/* Footer */}
             <footer className="relative z-10 mt-24 border-t border-white/5 bg-[#050810] px-6 py-12 md:px-12">
                 <div className="mx-auto max-w-7xl grid gap-8 md:grid-cols-4">
-
                     <div className="md:col-span-2">
                         <div className="flex items-center gap-2 mb-4">
                             <span className="grid place-items-center w-8 h-8 rounded-lg bg-teal-500 text-[#050810]">
@@ -251,7 +261,7 @@ function LandingPage() {
                 </div>
 
                 <div className="mx-auto mt-12 max-w-7xl flex flex-col md:flex-row items-center justify-between border-t border-white/5 pt-6 text-xs font-medium text-slate-500">
-                    <p>© 2026 Transport Hub. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} Transport Hub. All rights reserved.</p>
                     <div className="mt-4 flex gap-4 md:mt-0">
                         <a href="#" className="hover:text-white transition-colors">Twitter</a>
                         <a href="#" className="hover:text-white transition-colors">LinkedIn</a>

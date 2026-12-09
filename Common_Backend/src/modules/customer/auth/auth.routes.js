@@ -1,11 +1,24 @@
 const express = require("express");
+const {
+    registerCustomer,
+    loginCustomer,
+    logoutCustomer,
+    requestPasswordReset,
+    resetPassword
+} = require("./auth.controller");
 
-const { registerCustomer, loginCustomer } = require("./auth.controller");
-const { validateRegister, validateLogin } = require("./auth.validation");
+const { validateRegister, validateLogin, validateForgotPassword, validateResetPassword } = require("./auth.validation");
 
-const customerAuthRoutes = express.Router();
+const router = express.Router();
 
-customerAuthRoutes.post("/api/registerCustomer", validateRegister, registerCustomer);
-customerAuthRoutes.post("/api/loginCustomer", validateLogin, loginCustomer);
+router.post("/api/registerCustomer", validateRegister, registerCustomer);
 
-module.exports = customerAuthRoutes;
+router.post("/api/loginCustomer", validateLogin, loginCustomer);
+
+router.post("/api/customer/logout", logoutCustomer);
+
+router.post("/api/customer/forgot-password", validateForgotPassword, requestPasswordReset);
+
+router.post("/api/customer/reset-password", validateResetPassword, resetPassword);
+
+module.exports = router;

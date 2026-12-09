@@ -1,40 +1,56 @@
-
 const Joi = require("joi");
 
-const validateRegister = (req, res, next) => {
-    const schema = Joi.object({
-        customer_name: Joi.string().min(3).max(100).required(),
-        email: Joi.string().email().max(150).required(),
-        mobile_number: Joi.string().pattern(/^[0-9]{10,15}$/).required(),
-        password: Joi.string().min(6).max(100).required()
+const make = (schema) => (req, res, next) => {
+    const { error, value } = schema.validate(req.body, {
+        abortEarly: true,
+        stripUnknown: true,
     });
-
-    const { error } = schema.validate(req.body);
 
     if (error) {
         return res.status(400).json({
             success: false,
-            message: error.details[0].message
+            message: error.details[0].message,
         });
     }
 
+    req.body = value;
     next();
 };
 
-const validateLogin = (req, res, next) => {
-    const schema = Joi.object({
-        email: Joi.string().email().max(150).required(),
-        password: Joi.string().required()
-    });
+const validateRegister = make(
+    Joi.object({
+        customer_name: Joi.string().trim().min(2).max(100).required(),
+        email: Joi.string().trim().email().max(254).required(),
+        mobile_number: Joi.string()
+            .pattern(/^[0-9]{10,15}$/)
+            .required(),
+        password: Joi.string().min(8).max(100).required(),
+    })
+);
 
-    const { error } = schema.validate(req.body);
+const validateLogin = make(
+    Joi.object({
+        email: Joi.string().trim().email().required(),
+        password: Joi.string().required(),
+    })
+);
 
-    if (error) {
-        return res.status(400).json({ success: false, message: error.details[0].message });
-    }
+const validateForgotPassword = make(
+    Joi.object({
+        email: Joi.string().trim().email().required(),
+    })
+);
 
-    next();
+const validateResetPassword = make(
+    Joi.object({
+        token: Joi.string().hex().length(64).required(),
+        password: Joi.string().min(8).max(100).required(),
+    })
+);
+
+module.exports = {
+    validateRegister,
+    validateLogin,
+    validateForgotPassword,
+    validateResetPassword,
 };
-
-module.exports = { validateRegister, validateLogin };
-

@@ -1,10 +1,1 @@
-const express = require("express");
-const { createBooking } = require("./booking.controller");
-const customerAuthMiddleware = require("../../../middleware/customerAuthMiddleware");
-const { validateBooking } = require("./booking.validation");
-
-const bookingRoutes = express.Router();
-
-bookingRoutes.post("/api/createBooking", customerAuthMiddleware, validateBooking, createBooking);
-
-module.exports = bookingRoutes;
+const express=require("express");const c=require("./booking.controller");const auth=require("../../../middleware/customerAuthMiddleware");const {validateBooking}=require("./booking.validation");const r=express.Router();r.post("/api/createBooking",auth,validateBooking,c.createBooking);r.get("/api/customer/bookings",auth,c.getCustomerBookings);r.get("/api/customer/bookings/:booking_id",auth,c.getCustomerBooking);r.patch("/api/customer/bookings/:booking_id/cancel",auth,c.cancelCustomerBooking);module.exports=r;

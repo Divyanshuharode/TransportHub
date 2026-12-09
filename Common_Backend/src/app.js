@@ -8,7 +8,8 @@ app.use(cookieParser());
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
-    "http://localhost:5175"
+    "http://localhost:5175",
+    "http://localhost:3000"
 ];
 app.use(cors({
     origin: allowedOrigins,
@@ -59,8 +60,16 @@ app.use("/", availableResourcesRoutes);
 // customers all Api --
 const customerAuthRoutes = require("./modules/customer/auth/auth.routes");
 const customerBookingRoutes = require("./modules/customer/bookings/booking.routes");
+const customerProfileRoutes = require("./modules/customer/profile/profile.routes");
+const customerContactRoutes = require("./modules/customer/contact/contact.routes");
+const customerProfileRoute = require("./modules/customer/customerProfile/customerProfile.route");
+
 app.use("/", customerAuthRoutes);
 app.use("/", customerBookingRoutes);
+app.use("/", customerProfileRoutes);
+app.use("/", customerContactRoutes);
+app.use("/", customerProfileRoute);
+
 
 app.use(errorMiddleware);
 
