@@ -9,7 +9,7 @@ const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
     "http://localhost:5175",
-    "http://localhost:3000"
+    "http://localhost:4000"
 ];
 app.use(cors({
     origin: allowedOrigins,
@@ -48,6 +48,7 @@ const driverRoute = require("./modules/transporter/drivers/driver.routes");
 const transporterBookingRoutes = require("./modules/transporter/bookings/booking.routes");
 const transProfileRoutes = require("./modules/transporter/profile/profile.routes")
 const availableResourcesRoutes = require("./modules/transporter/availableResources/availableResources.routes");
+const transporterDashboardRoutes = require("./modules/transporter/dashboard/dashboard.routes");
 
 app.use("/", transporterAuthRoutes);
 app.use("/", vehicleRoute);
@@ -55,6 +56,7 @@ app.use("/", driverRoute);
 app.use("/", transporterBookingRoutes);
 app.use("/", transProfileRoutes)
 app.use("/", availableResourcesRoutes);
+app.use("/", transporterDashboardRoutes);
 
 
 // customers all Api --

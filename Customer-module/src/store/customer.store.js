@@ -1,14 +1,37 @@
-
-"use client";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
-export const useCustomerStore = create(persist((set) => ({
-  customer: null,
-  isAuthenticated: false,
-  setCustomer: customer => set({ customer, isAuthenticated: true }),
-  setProfileImage: profile_image => set(state => ({
-    customer: { ...state.customer, profile_image }
-  })),
-  logout: () => set({ customer: null, isAuthenticated: false })
-}), { name: "transporthub-customer", storage: createJSONStorage(() => localStorage) }));
+const customerStore = create(
+    persist(
+        (set) => ({
+            customer: null,
+            isAuthenticated: false,
+
+            // Save customer details after successful login
+            setCustomer: (data) => set({
+                customer: data,
+                isAuthenticated: true
+            }),
+
+            // Update profile image in the common customer data
+            setProfileImage: (profile_image) => set((state) => ({
+                customer: {
+                    ...state.customer,
+                    profile_image
+                }
+            })),
+
+            // Clear customer data after logout
+            logout: () => set({
+                customer: null,
+                isAuthenticated: false
+            })
+        }),
+        {
+            name: "transporthub-customer",
+            storage: createJSONStorage(() => localStorage)
+        }
+    )
+);
+
+export default customerStore;

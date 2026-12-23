@@ -1,20 +1,106 @@
-# TransportHub Customer Module
+# TransportHub Customer Module (React + Vite)
 
-Customer-facing Next.js 16 application integrated with the customer APIs in the accompanying `Common_Backend` ZIP.
+Customer frontend converted from Next.js to React + Vite. Folder organization follows the Transporter module:
+`component`, `layouts`, `pages`, `routes`, `services`, and `store`.
 
-## Requirements
-- Node.js 20.9 or newer
-- MySQL 8+ (or compatible MariaDB)
-- TransportHub backend running on port 5000
+## 1. Requirements
 
-## Run the customer module
-1. Extract `Customer-module` beside the other project modules.
-2. Run `npm install` inside this folder.
-3. Copy `.env.example` to `.env.local`.
-4. Keep `NEXT_PUBLIC_API_URL=http://localhost:5000` for local backend.
-5. Run `npm run dev` and open `http://localhost:3000`.
+- Node.js 20 or newer
+- TransportHub Common_Backend running on port 5000
 
-## Connected customer APIs
+## 2. Run the project
+
+Open a terminal in this folder and run:
+
+```bash
+npm install
+```
+
+Copy `.env.example` to `.env` and keep:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Start React:
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:5175
+```
+
+## 3. Folder structure
+
+```text
+src/
+|-- component/
+|   |-- navbar/
+|   |   |-- Navbar.jsx
+|   |   |-- PublicHeader.jsx
+|   |   `-- PublicFooter.jsx
+|   `-- sidebar/
+|       `-- sidebar.jsx
+|
+|-- layouts/
+|   `-- CustomerLayout.jsx
+|
+|-- pages/
+|   |-- login/
+|   |-- dashboard/
+|   |   |-- Dashboard.jsx
+|   |   |-- DashboardCards.jsx
+|   |   `-- RecentBookings.jsx
+|   |-- book/
+|   |-- orders/
+|   |-- live_Tracking/
+|   |-- profile/
+|   |-- addresses/
+|   |-- notifications/
+|   |-- settings/
+|   |-- about/
+|   |-- services/
+|   |-- contact/
+|   `-- LandingPage.jsx
+|
+|-- routes/
+|   |-- CustomerRoutes.jsx
+|   `-- ProtectedRoute.jsx
+|
+|-- services/
+|   |-- api.js
+|   `-- customer.service.js
+|
+|-- store/
+|   `-- customer.store.js
+|
+|-- App.jsx
+|-- App.css
+|-- index.css
+`-- main.jsx
+```
+
+## 4. What each main folder does
+
+- `component`: Reusable parts like navbar, sidebar, public header and footer.
+- `layouts`: Common page layout. Customer pages display inside this layout.
+- `pages`: Each folder contains the page for that customer feature.
+- `routes`: URL paths and login protection.
+- `services`: Backend API connection and customer API functions.
+- `store`: Customer login information shared between pages.
+- `App.jsx`: Loads the customer routes.
+- `main.jsx`: Starts the React application and loads CSS.
+
+## 5. Backend connection
+
+The original customer API paths and backend response format are preserved. The API uses Axios with `withCredentials: true`, so the HTTP-only `customerToken` cookie is sent with requests.
+
+Customer API paths include:
+
 - `POST /api/registerCustomer`
 - `POST /api/loginCustomer`
 - `POST /api/customer/logout`
@@ -31,10 +117,11 @@ Customer-facing Next.js 16 application integrated with the customer APIs in the 
 - `GET /api/customer/notifications`
 - `PATCH /api/customer/notifications/:notification_id/read`
 
-All protected endpoints use the HTTP-only `customerToken` cookie. Browser requests include credentials. The backend CORS allowlist includes `http://localhost:3000`.
+Make sure the backend CORS allowlist includes `http://localhost:5175` and credentials are enabled.
 
-## Database
-Import your existing latest database dump first, then run `TransportHub_Customer_Only_Migration.sql` against `TransportHub_Complete`. **Back up the database before running the migration.** This migration only creates Customer-owned tables (`customer_profile`, `customer_address`, `customer_notifications`, `customer_password_resets`, `contact_messages`). It does not alter `customers`, `bookings`, booking history, Admin tables, or Transporter tables.
+## 6. Important
 
-## Backend configuration
-Copy `Common_Backend/.env.example` to `Common_Backend/.env` and set your local MySQL credentials, a long random `JWT_SECRET`, Cloudinary credentials, and Gmail App Password (`EMAIL_USER` / `EMAIL_PASS`) if you want registration and password-reset emails. Never commit `.env`.
+- This is now a React + Vite project; Next.js files and routing are not required.
+- Existing customer page designs and backend endpoint paths were kept.
+- The dashboard's cards and recent bookings are separate components.
+- No backend files or database tables are changed by this frontend conversion.
